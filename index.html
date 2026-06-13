@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For You ❤️</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#ff4d6d,#ff8fab,#ffc2d1);
+      overflow:hidden;
+    }
+
+    .card{
+      width:90%;
+      max-width:700px;
+      padding:40px;
+      border-radius:25px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      text-align:center;
+      color:white;
+      box-shadow:0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+
+    .message{
+      font-size:1.5rem;
+      line-height:1.8;
+      min-height:120px;
+      transition:0.5s;
+      animation: fade 1s ease;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .heart{
+      position:absolute;
+      color:white;
+      font-size:20px;
+      animation: float 6s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+      100%{
+        transform:translateY(-10vh) scale(1.5);
+      }
+    }
+
+    .footer{
+      margin-top:25px;
+      font-size:1rem;
+      opacity:0.9;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Happy Birthday Babyyy ❤️</h1>
+
+    <div class="message" id="msg">
+      u entered my lyf & suddenly everything started feeling beautiful ✨
+    </div>
+
+    <div class="footer">
+      — made with too much love 💌
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      "u entered my lyf & suddenly everything started feeling beautiful ✨",
+      "fr no reason... u became my fav notification 💖",
+      "your smile literally fixes my worst days 😭💕",
+      "i still can’t believe someone this cute exists 🫶",
+      "u are my safest place, prettiest feeling & happiest moment 🌎❤️",
+      "happy birthday to the person who owns my whole heart 💌",
+      "every song feels better when i think about u 🎶",
+      "i hope ur birthday feels as special as u make me feel 🥹",
+      "stay mine forever okay? 🫂❤️"
+    ];
+
+    let index = 0;
+    const msg = document.getElementById("msg");
+
+    setInterval(() => {
+      index = (index + 1) % messages.length;
+
+      msg.style.animation = "none";
+      void msg.offsetWidth;
+
+      msg.innerText = messages[index];
+      msg.style.animation = "fade 1s ease";
+    }, 3000);
+
+    // floating hearts
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
